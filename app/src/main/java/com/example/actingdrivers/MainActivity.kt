@@ -1,5 +1,4 @@
 
-
 package com.example.actingdrivers
 
 import android.os.Bundle
@@ -26,7 +25,9 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun DriverRegistrationScreen() {
+fun DriverRegistrationScreen(
+    onBackClick: () -> Unit
+) {
 
     var name by remember { mutableStateOf("") }
     var phone by remember { mutableStateOf("") }
@@ -41,6 +42,10 @@ fun DriverRegistrationScreen() {
             .fillMaxSize()
             .padding(20.dp)
     ) {
+
+        TextButton(onClick = onBackClick) {
+            Text("← Back to Home")
+        }
 
         Text(
             text = "ACTING DRIVERS",
