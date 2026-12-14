@@ -11,7 +11,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun LoginScreen() {
+fun LoginScreen(
+    onBackClick: () -> Unit
+) {
 
     var userType by remember { mutableStateOf("Customer") }
     var phone by remember { mutableStateOf("") }
@@ -23,6 +25,12 @@ fun LoginScreen() {
             .fillMaxSize()
             .padding(24.dp)
     ) {
+
+        TextButton(onClick = onBackClick) {
+            Text("← Back to Home")
+        }
+
+        Spacer(Modifier.height(20.dp))
 
         Text(
             "ACTING DRIVERS",
