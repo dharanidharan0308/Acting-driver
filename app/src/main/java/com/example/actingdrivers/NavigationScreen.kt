@@ -1,4 +1,3 @@
-
 package com.example.actingdrivers
 
 import androidx.compose.runtime.Composable
@@ -28,11 +27,19 @@ fun AppNavigation() {
         }
 
         composable("login") {
-            LoginScreen()
+            LoginScreen(
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
         }
 
         composable("register") {
-            DriverRegistrationScreen()
+            DriverRegistrationScreen(
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
         }
     }
 }
